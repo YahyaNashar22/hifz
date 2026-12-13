@@ -1,0 +1,9 @@
+/.cache/
+/data/
+/bin/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+*.log
+/.env

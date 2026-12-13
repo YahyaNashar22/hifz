@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f36">
+  <meta name="description" content="A little space for your shared Quran memorization journey.">
+  <title>Hifz — Our Quran circle</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Hifz home"><span class="brand-mark" aria-hidden="true">۞</span><span>hifz<span class="brand-sub">OUR QURAN CIRCLE</span></span></a>
+    <div class="sidebar-label">OUR SPACE</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="journey"><span data-icon="book"></span>Our journey</button>
+      <button class="nav-item" data-view="schedule"><span data-icon="calendar"></span>Schedule</button>
+      <button class="nav-item" data-view="activity"><span data-icon="clock"></span>Activity</button>
+    </nav>
+    <div class="people-heading"><span class="sidebar-label">THE CIRCLE</span><button class="icon-button" id="add-person-small" aria-label="Add a person"><span data-icon="plus"></span></button></div>
+    <nav id="people-list" class="people-nav" aria-label="Filter by person"></nav>
+    <button class="add-person-link" id="add-person"><span data-icon="userPlus"></span>Add a person</button>
+    <div class="sidebar-bottom"><span class="mini-star" aria-hidden="true">✧</span><p>A little every day.<br>A journey together.</p><button class="text-button" id="export-data"><span data-icon="download"></span>Export our data</button></div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar"><span class="breadcrumb">Our space <span>/</span> <strong id="breadcrumb-current">Our journey</strong></span><div class="connection"><span id="connection-dot" class="connection-dot"></span><span id="connection-text" role="status">Connecting…</span><button class="icon-button mobile-only" id="export-mobile" aria-label="Export our data"><span data-icon="download"></span></button><button class="icon-button" id="refresh" aria-label="Refresh shared data"><span data-icon="refresh"></span></button></div></header>
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="hero-content"><div class="eyebrow"><span></span> GROWING TOGETHER, ONE SURAH AT A TIME</div><h1>A place for your<br>Quran journey.</h1><p>Make a little progress. Keep it close to your heart.</p><div class="hero-bottom"><span class="hero-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><span class="hero-divider"></span><span>In the name of Allah,<br>the Most Merciful.</span></div></div>
+        <svg class="hero-art" viewBox="0 0 300 300" fill="none" aria-hidden="true"><defs><pattern id="lattice" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 0 52 28 80 40 52 52 40 80 28 52 0 40 28 28Z" stroke="currentColor"/><path d="M0 0 80 80M80 0 0 80" stroke="currentColor" opacity=".3"/></pattern></defs><rect width="300" height="300" fill="url(#lattice)" opacity=".22"/><path d="M77 277V151c0-43 52-56 73-104 21 48 73 61 73 104v126H77Z" fill="#153f36" stroke="currentColor"/><path d="M89 277V155c0-38 42-50 61-87 19 37 61 49 61 87v122M66 277V149c0-49 59-65 84-120 25 55 84 71 84 120v128" stroke="currentColor" opacity=".55"/><path d="M150 119 158 141 181 150 158 159 150 181 142 159 119 150 142 141Z" stroke="currentColor"/><path d="m150 126 17 24-17 24-17-24Z" stroke="currentColor" opacity=".6"/><path d="M132 213h36m-29 8h22m-45 56v-21c0-16 23-18 34-34 11 16 34 18 34 34v21" stroke="currentColor" opacity=".6"/></svg>
+      </section>
+
+      <section class="stats" aria-label="Circle progress" id="stats"></section>
+      <section class="content-section">
+        <div class="section-heading"><div><div class="eyebrow green" id="section-eyebrow">A SHARED COMMITMENT</div><h2 id="section-title">Our memorization</h2><p id="section-description">Every surah is a step forward.</p></div><div class="heading-actions"><button class="button secondary hidden" id="manage-person"><span data-icon="settings"></span><span class="manage-label">Manage person</span></button><button class="button primary" id="add-surah"><span data-icon="plus"></span>Add surah</button></div></div>
+        <div class="toolbar"><div id="status-tabs" class="tabs" role="group" aria-label="Filter by status"><button class="tab active" data-status="all">All surahs <span id="count-all">0</span></button><button class="tab" data-status="memorizing">Memorizing <span id="count-memorizing">0</span></button><button class="tab" data-status="memorized">Memorized <span id="count-memorized">0</span></button><button class="tab" data-status="upcoming">Upcoming <span id="count-upcoming">0</span></button></div><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Find a surah or person…" aria-label="Search surahs, people, or notes"></label></div>
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+        <div id="content" aria-live="polite"><div class="empty-state"><span class="empty-symbol">۞</span><h3>Opening your circle…</h3></div></div>
+      </section>
+      <footer><span>Made for steady hearts and small, consistent steps.</span><span class="footer-note">Shared space · No sign-in needed</span></footer>
+    </main>
+  </div>
+
+  <dialog id="person-dialog" aria-labelledby="person-title"><form id="person-form"><div class="dialog-heading"><div><div class="eyebrow green">THE CIRCLE</div><h2 id="person-title">Welcome someone new</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close"><span data-icon="close"></span></button></div><p class="dialog-description">A shared journey starts with a name.</p><label for="person-name">Name</label><input id="person-name" name="name" required maxlength="80" placeholder="e.g. Yahya" autocomplete="off" dir="auto"><p class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="text-button danger hidden" id="delete-person">Remove person</button><span class="spacer"></span><button type="button" class="button secondary close-dialog">Cancel</button><button type="submit" class="button primary">Save person</button></div></form></dialog>
+
+  <dialog id="entry-dialog" aria-labelledby="entry-title"><form id="entry-form"><div class="dialog-heading"><div><div class="eyebrow green">ONE STEP CLOSER</div><h2 id="entry-title">Add a surah</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close"><span data-icon="close"></span></button></div><div class="form-grid"><div><label for="entry-person">Person</label><select id="entry-person" required></select></div><div><label for="entry-status">Status</label><select id="entry-status"><option value="upcoming">Upcoming</option><option value="memorizing">Memorizing</option><option value="memorized">Memorized</option></select></div></div><label for="surah-search">Find a surah</label><input id="surah-search" type="search" placeholder="Search by name, Arabic, or number…" autocomplete="off"><label for="entry-surah" class="sr-only">Surah</label><select id="entry-surah" required></select><label for="entry-target">Target date <span class="optional">optional</span></label><input id="entry-target" type="date"><label for="entry-notes">Notes <span class="optional">optional</span></label><textarea id="entry-notes" maxlength="2000" rows="3" placeholder="Ayahs to focus on, revision notes, a little encouragement…" dir="auto"></textarea><div id="entry-timestamps" class="entry-timestamps hidden"></div><p class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="text-button danger hidden" id="delete-entry">Remove surah</button><span class="spacer"></span><button type="button" class="button secondary close-dialog">Cancel</button><button type="submit" class="button primary">Save surah</button></div></form></dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><form method="dialog"><div class="dialog-heading"><h2 id="confirm-title">Remove this entry?</h2></div><p id="confirm-description" class="dialog-description"></p><div class="dialog-actions"><button class="button secondary" value="cancel" autofocus>Keep it</button><button class="button destructive" value="remove">Remove</button></div></form></dialog>
+  <div id="toast" role="status" class="toast hidden"></div>
+</body>
+</html>

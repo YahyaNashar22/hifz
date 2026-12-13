@@ -1,0 +1,25 @@
+[Unit]
+Description=Hifz shared Quran memorization tracker
+After=network.target
+
+[Service]
+Type=simple
+User=hifz
+Group=hifz
+WorkingDirectory=/var/lib/hifz
+ExecStart=/opt/hifz/hifz
+Environment=ADDR=127.0.0.1:8080
+Environment=DB_PATH=/var/lib/hifz/hifz.db
+StateDirectory=hifz
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
